@@ -1,18 +1,31 @@
 package tests;
+
 import base.BaseTest;
 import client.UserClient;
 import client.OrderClient;
 import model.User;
+import org.junit.After;
 import org.junit.Test;
 import utils.RandomData;
+
 import java.util.Arrays;
 import java.util.Collections;
+
 import static io.restassured.RestAssured.given;
 
 public class OrderTests extends BaseTest {
 
     UserClient userClient = new UserClient();
     OrderClient orderClient = new OrderClient();
+
+    String token;
+
+    @After
+    public void deleteUser() {
+        if (token != null) {
+            userClient.delete(token);
+        }
+    }
 
     private String getIngredientId() {
         return given()
@@ -26,7 +39,7 @@ public class OrderTests extends BaseTest {
     public void createOrderWithAuth() {
         User user = new User(RandomData.email(), "123456", "Test");
 
-        String token = userClient.create(user)
+        token = userClient.create(user)
                 .then()
                 .extract()
                 .path("accessToken");
@@ -59,7 +72,7 @@ public class OrderTests extends BaseTest {
     public void getOrdersWithAuth() {
         User user = new User(RandomData.email(), "123456", "Test");
 
-        String token = userClient.create(user)
+        token = userClient.create(user)
                 .then()
                 .extract()
                 .path("accessToken");

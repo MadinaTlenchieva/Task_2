@@ -1,6 +1,8 @@
 package client;
+
 import io.restassured.response.Response;
 import model.User;
+
 import static io.restassured.RestAssured.given;
 
 public class UserClient {
@@ -25,5 +27,11 @@ public class UserClient {
                 .header("Content-type", "application/json")
                 .body(user)
                 .patch("auth/user");
+    }
+
+    public Response delete(String token) {
+        return given()
+                .header("Authorization", token)
+                .delete("auth/user");
     }
 }
